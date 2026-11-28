@@ -31,6 +31,8 @@ coverage/
 # Resultados y reportes de Playwright (E2E)
 apps/web/e2e/.results/
 apps/web/e2e/.report/
+# Cuadros intermedios de las capturas del README (scripts/readme)
+scripts/readme/.work/
 .turbo/
 *.tsbuildinfo
 

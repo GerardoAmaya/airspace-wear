@@ -35,7 +35,8 @@
     "garments": "node scripts/garments/build.mjs",
     "design:preview": "node scripts/design/serve.mjs",
     "fx:smoke": "node scripts/fx/smoke-atlas.mjs",
-    "security:check": "node scripts/security/check-headers.mjs"
+    "security:check": "node scripts/security/check-headers.mjs",
+    "readme:media": "node scripts/readme/shots.mjs && node scripts/readme/gifs.mjs"
   },
   "devDependencies": {
     "@gltf-transform/cli": "4.5.1",
