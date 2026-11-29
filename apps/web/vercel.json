@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "pnpm --filter @airspace/contracts build && pnpm build"
+  "buildCommand": "pnpm --filter @airspace/contracts build && pnpm build",
+  "ignoreCommand": "sh scripts/ignore-build.sh"
 }
