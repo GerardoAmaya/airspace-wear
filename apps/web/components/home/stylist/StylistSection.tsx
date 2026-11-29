@@ -13,6 +13,7 @@ import type { CatalogEntry } from './api-engine';
 import { createScriptedEngine, type RecommendedProduct, type StylistEngine, type StylistScript } from './engine';
 import styles from './HomeStylist.module.css';
 import { countTo, fadeIn, LETTERS, revealLines, scramble } from './hud-motion';
+import { lastEntry } from '@/lib/observer';
 
 // Consola del estilista (cliente). Reproduce cada consulta así:
 // 1. El mensaje del visitante entra (letra por letra si vino de una idea).
@@ -585,7 +586,8 @@ export function StylistSection({
       rt.wave = createWave(bars, !motion);
 
       // Los bucles (onda, radar, cursor, puntos) solo corren en pantalla.
-      const observer = new IntersectionObserver(([entry]) => {
+      const observer = new IntersectionObserver((entries) => {
+        const entry = lastEntry(entries);
         if (entry.isIntersecting) {
           section.dataset.live = '';
           rt.wave?.start();

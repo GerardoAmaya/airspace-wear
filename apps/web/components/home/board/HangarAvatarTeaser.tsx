@@ -22,6 +22,7 @@ import styles from './Hangar.module.css';
 import own from './HangarAvatar.module.css';
 import { createSpin, keySpin, turnOf, useSpinDrag } from './rig';
 import ui from './ui.module.css';
+import { lastEntry } from '@/lib/observer';
 
 // El canvas del Hangar (avatar, ropa y zapatos) se descarga aparte y solo
 // cuando la sección se acerca a la pantalla.
@@ -109,7 +110,7 @@ export function HangarAvatarTeaser({ look, lite, reducedMotion }: { look: Teaser
   useEffect(() => {
     const root = rootRef.current;
     if (!root || near) return;
-    const observer = new IntersectionObserver(([entry]) => entry?.isIntersecting && setNear(true), { rootMargin: PRELOAD_MARGIN });
+    const observer = new IntersectionObserver((entries) => lastEntry(entries).isIntersecting && setNear(true), { rootMargin: PRELOAD_MARGIN });
     observer.observe(root);
     return () => observer.disconnect();
   }, [near]);

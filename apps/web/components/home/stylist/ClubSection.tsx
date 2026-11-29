@@ -7,6 +7,7 @@ import { gsap, ScrollTrigger, useGSAP } from '@/lib/motion/gsap';
 import { DURATION, EASE } from '@/lib/motion/tokens';
 import styles from './HomeClub.module.css';
 import { DIGITS, fadeIn, LETTERS, revealLines, scramble } from './hud-motion';
+import { lastEntry } from '@/lib/observer';
 
 // "Únete al club": tarjeta de miembro con talón desprendible para escanear
 // al pagar (portada de design/prototype/sections/boarding, sin el pie: el
@@ -89,7 +90,8 @@ export function ClubSection() {
       }
 
       // El punto de la etiqueta solo late mientras la sección está en pantalla.
-      const observer = new IntersectionObserver(([entry]) => {
+      const observer = new IntersectionObserver((entries) => {
+        const entry = lastEntry(entries);
         if (entry.isIntersecting) section.dataset.live = '';
         else delete section.dataset.live;
       });

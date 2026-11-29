@@ -13,6 +13,7 @@ import type { BallControls } from './BallScene';
 import { BallSpotlight } from './BallSpotlight';
 import { ConveyorBelt } from './ConveyorBelt';
 import styles from './HomeBalls.module.css';
+import { lastEntry } from '@/lib/observer';
 
 // Sección Balones (cliente). Estructura (versión liviana del prototipo
 // sections/baggage):
@@ -99,7 +100,7 @@ export function BallShowcase({ balls }: { balls: Ball[] }) {
     if (!element) return;
     // Margen negativo: un borde que apenas toca la ventana cuenta como
     // "intersecting" y dejaba la banda girando con la sección ya fuera de vista.
-    const observer = new IntersectionObserver(([entry]) => setLive(entry.isIntersecting), { rootMargin: '-24px 0px' });
+    const observer = new IntersectionObserver((entries) => setLive(lastEntry(entries).isIntersecting), { rootMargin: '-24px 0px' });
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
@@ -109,7 +110,8 @@ export function BallShowcase({ balls }: { balls: Ball[] }) {
     const element = section.current;
     if (!element) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const entry = lastEntry(entries);
         if (!entry.isIntersecting) return;
         prefetchModel(modelUrl(balls[0]));
         observer.disconnect();

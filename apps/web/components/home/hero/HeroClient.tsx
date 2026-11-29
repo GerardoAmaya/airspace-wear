@@ -32,6 +32,7 @@ import { HeroReticle, TAPE_PX_PER_DEG } from './HeroReticle';
 import styles from './HomeHero.module.css';
 import { SMOKE_ATLAS, SMOKE_LIFE } from './smoke-config';
 import type { HeroRig } from './rig';
+import { lastEntry } from '@/lib/observer';
 
 // El lienzo 3D solo existe en el cliente y se descarga aparte (three y React
 // Three Fiber no entran en el JS inicial de la portada ni en el prefetch de
@@ -927,9 +928,10 @@ export function HeroClient({ content }: { content: HeroContent }) {
       let heroOnScreen = true;
       let sweepReady = false;
       const syncSweep = () => section.toggleAttribute('data-sweep', sweepReady && heroOnScreen && !reduced);
-      const liveObserver = new IntersectionObserver(([entry]) => section.toggleAttribute('data-live', entry.isIntersecting));
+      const liveObserver = new IntersectionObserver((entries) => section.toggleAttribute('data-live', lastEntry(entries).isIntersecting));
       liveObserver.observe(section);
-      const coverObserver = new IntersectionObserver(([entry]) => {
+      const coverObserver = new IntersectionObserver((entries) => {
+        const entry = lastEntry(entries);
         heroOnScreen = entry.isIntersecting;
         syncSweep();
       });

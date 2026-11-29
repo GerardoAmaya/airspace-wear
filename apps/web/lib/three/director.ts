@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from 'react';
 import { create } from 'zustand';
+import { lastEntry } from '@/lib/observer';
 
 // Director de render (CLAUDE.md: "only one canvas draws at a time"). Cada
 // escenario informa qué fracción de él se ve; solo el más visible dibuja y
@@ -47,7 +48,8 @@ export function useStageActivity(element: HTMLElement | null): boolean {
   useEffect(() => {
     if (!element) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const entry = lastEntry(entries);
         setRatio(id, entry.isIntersecting ? Math.round(entry.intersectionRatio * 20) / 20 : 0);
         if (entry.isIntersecting) setVisibleOnce(true);
       },

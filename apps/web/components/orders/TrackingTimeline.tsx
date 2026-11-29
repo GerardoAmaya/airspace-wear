@@ -8,6 +8,7 @@ import { gsap, ScrollTrigger, useGSAP } from '@/lib/motion/gsap';
 import { DURATION, EASE } from '@/lib/motion/tokens';
 import { LocalTime } from './LocalTime';
 import styles from './orders.module.css';
+import { lastEntry } from '@/lib/observer';
 
 // Línea de tiempo del envío simulado (Pagado, Preparando, Enviado, En camino,
 // Entregado) con el estilo HUD del sitio. Los datos vienen calculados de la
@@ -92,7 +93,8 @@ export function TrackingTimeline({ tracking, trackingNumber }: { tracking: Track
   const [segment, setSegment] = useState(() => progressOf(tracking, new Date(tracking.computedAt).getTime(), 0));
   useEffect(() => {
     if (!element) return;
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
+      const entry = lastEntry(entries);
       const visible = Boolean(entry?.isIntersecting);
       setInView(visible);
       if (visible) setSegment((previous) => progressOf(tracking, Date.now() + skew, previous.key + 1));
